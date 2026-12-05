@@ -157,10 +157,12 @@ function MusicPlayer() {
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
+    audio.muted = false;
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
+    audio.play().then(() => setPlaying(true)).catch(() => {});
     return () => {
       audio.removeEventListener("play", onPlay);
       audio.removeEventListener("pause", onPause);
@@ -169,13 +171,15 @@ function MusicPlayer() {
 
   useEffect(() => {
     if (playing) return;
-    const start = () => {
+    const start = (event: Event) => {
+      if (event.target instanceof Element && event.target.closest("[data-music-toggle]")) return;
       const audio = audioRef.current;
       if (!audio) return;
+      audio.muted = false;
       audio.play().then(() => setPlaying(true)).catch(() => {});
     };
-    window.addEventListener("pointerdown", start, { once: true });
-    window.addEventListener("keydown", start, { once: true });
+    window.addEventListener("pointerdown", start);
+    window.addEventListener("keydown", start);
     return () => {
       window.removeEventListener("pointerdown", start);
       window.removeEventListener("keydown", start);
@@ -195,10 +199,11 @@ function MusicPlayer() {
 
   return (
     <>
-      <audio ref={audioRef} src={AUDIO_SRC} loop preload="auto" />
+      <audio ref={audioRef} src={AUDIO_SRC} autoPlay muted={false} loop preload="auto" />
       <button
         type="button"
         onClick={toggle}
+        data-music-toggle
         aria-label={playing ? "Pause background music" : "Play background music"}
         aria-pressed={playing}
         className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-gold/60 bg-background/80 text-sage-deep shadow-lg backdrop-blur transition-colors hover:bg-gold/20 sm:bottom-8 sm:right-8 sm:h-14 sm:w-14"
