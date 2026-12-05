@@ -14,6 +14,7 @@ import coupleSketch from "@/assets/couple-sketch.png.asset.json";
 import locationQr from "@/assets/location-qr.png.asset.json";
 import divineHands from "@/assets/cover-divine-hands.jpg";
 import introCouple from "@/assets/intro-couple.png";
+import invitationMusic from "@/assets/invitation-music.mp3.asset.json";
 import weddingOpening from "@/assets/wedding-opening.mp4.asset.json";
 import { Countdown } from "@/components/wedding/Countdown";
 import { Gallery } from "@/components/wedding/Gallery";
@@ -147,7 +148,7 @@ function ScrollProgress() {
   );
 }
 
-const AUDIO_SRC = "/s1.mpeg%20(1).mp3";
+const AUDIO_SRC = invitationMusic.url;
 
 function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
